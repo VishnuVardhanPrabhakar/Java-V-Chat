@@ -1,0 +1,75 @@
+import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class Main {
+    // Map keywords to list of possible replies
+    private static final Map<String, List<String>> responses = new HashMap<>();
+    private static final List<String> defaultReplies = Arrays.asList(
+        "I'm not sure I understand.",
+        "Can you say that differently?",
+        "Sorry, I don't have an answer for that."
+    );
+
+    public static void main(String[] args) {
+        initResponses();
+        System.out.println("🗨️ Welcome to ShivNanadi Chatbot! Type 'exit' to quit.");
+
+        Scanner scanner = new Scanner(System.in);
+        while (true) {
+            System.out.print("You: ");
+            String input = scanner.nextLine().trim().toLowerCase();
+
+            if (input.equals("exit")) {
+                System.out.println("Bot: Goodbye! Have a great day. 😊");
+                break;
+            }
+
+            String reply = getReply(input);
+            System.out.println("Bot: " + reply);
+        }
+
+        scanner.close();
+    }
+
+    // Initialize keyword-response map
+    private static void initResponses() {
+        responses.put("hello", Arrays.asList(
+            "Hello there! How can I help you today?",
+            "Hi! What would you like to know?"
+        ));
+        responses.put("milk", Arrays.asList(
+            "Our fresh A2 cow milk is ₹60 per liter.",
+            "We deliver pure A2 milk daily. Want to place an order?"
+        ));
+        responses.put("ghee", Arrays.asList(
+            "Our organic cow ghee is made by bilona method at ₹800/kg.",
+            "Want to know more about our ghee production?"
+        ));
+        responses.put("dung", Arrays.asList(
+            "We offer composted cow dung manure in 5kg, 25kg, and 50kg packs.",
+            "Our cow dung manure is weed-free and rich in NPK nutrients."
+        ));
+        responses.put("hours", Arrays.asList(
+            "We operate from 7 AM to 7 PM every day.",
+            "Our farm is open 7 AM to 7 PM, Monday to Sunday."
+        ));
+        responses.put("help", Arrays.asList(
+            "Sure! Ask me about milk, ghee, cow dung, or our farm hours.",
+            "I can tell you about our products and services."
+        ));
+    }
+
+    // Generate reply based on input
+    private static String getReply(String input) {
+        for (String keyword : responses.keySet()) {
+            if (input.contains(keyword)) {
+                List<String> possible = responses.get(keyword);
+                int idx = ThreadLocalRandom.current().nextInt(possible.size());
+                return possible.get(idx);
+            }
+        }
+        // No keyword matched: return a default reply
+        int idx = ThreadLocalRandom.current().nextInt(defaultReplies.size());
+        return defaultReplies.get(idx);
+    }
+}
